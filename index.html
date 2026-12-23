@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boyama Kitabı: NOKO KIDS – Google Play</title>
+<meta name="description" content="Küçük çocuklar için reklamsız boyama oyunu. Google Play'den indir.">
+<meta property="og:title" content="Boyama Kitabı: NOKO KIDS">
+<meta property="og:description" content="Küçük çocuklar için reklamsız boyama oyunu. Google Play'den indir.">
+<meta property="og:image" content="ikon.png">
+<link rel="icon" href="ikon.png">
+<style>
+  :root { --pembe:#FF6F91; --mor:#7C45D6; --yazi:#3A2E4F; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--yazi);
+         background: linear-gradient(160deg,#FFF3F7 0%,#F1EAFF 100%); }
+  main { width:100%; max-width:420px; padding:32px 24px; text-align:center; }
+  img { width:128px; height:128px; border-radius:28px; box-shadow:0 8px 24px rgba(124,69,214,.25); }
+  h1 { font-size:24px; margin:20px 0 6px; }
+  p { margin:0 0 24px; font-size:16px; line-height:1.45; opacity:.85; }
+  .dugme { display:block; width:100%; padding:18px; border-radius:18px; text-decoration:none;
+           font-size:19px; font-weight:800; color:#fff; background:var(--pembe);
+           box-shadow:0 6px 0 #D94672; margin-bottom:14px; }
+  .dugme:active { transform:translateY(3px); box-shadow:0 3px 0 #D94672; }
+  .yedek { font-size:14px; color:var(--mor); }
+  .not { margin-top:28px; font-size:12px; opacity:.6; }
+</style>
+</head>
+<body>
+<main>
+  <img src="ikon.png" alt="NOKO KIDS">
+  <h1 id="baslik">Boyama Kitabı: NOKO KIDS</h1>
+  <p id="aciklama">Küçük çocuklar için reklamsız boyama oyunu.</p>
+  <a class="dugme" id="dugme" href="https://play.google.com/store/apps/details?id=com.nokokids.boyamakitabi">Google Play'den indir</a>
+  <a class="yedek" id="yedek" href="https://play.google.com/store/apps/details?id=com.nokokids.boyamakitabi">Açılmazsa buraya dokun</a>
+  <div class="not" id="not">Bu sayfa hiçbir bilgi toplamaz.</div>
+</main>
+<script>
+  // Android'de Play Store uygulamasını doğrudan açan bağlantı.
+  // Instagram gibi uygulama içi tarayıcılarda play.google.com yerine bunu kullanmak gerekir.
+  var PAKET = 'com.nokokids.boyamakitabi';
+  var WEB = 'https://play.google.com/store/apps/details?id=' + PAKET;
+  var INTENT = 'intent://details?id=' + PAKET +
+    '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+    encodeURIComponent(WEB) + ';end';
+  var android = /android/i.test(navigator.userAgent);
+  if (android) document.getElementById('dugme').href = INTENT;
+
+  // Telefon Türkçe değilse yazılar İngilizce olsun.
+  if (!/^tr/i.test(navigator.language || '')) {
+    document.documentElement.lang = 'en';
+    document.getElementById('aciklama').textContent = 'An ad-free coloring game for little kids.';
+    document.getElementById('dugme').textContent = 'Get it on Google Play';
+    document.getElementById('yedek').textContent = 'Tap here if it does not open';
+    document.getElementById('not').textContent = 'This page collects no data.';
+  }
+
+  // Android'de sayfa açılır açılmaz bir kez Play Store'u açmayı dene.
+  // Instagram bunu engellerse çocuk/ebeveyn büyük düğmeye dokunur.
+  if (android) setTimeout(function () { location.href = INTENT; }, 300);
+</script>
+</body>
+</html>
